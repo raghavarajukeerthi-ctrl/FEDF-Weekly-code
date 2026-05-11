@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color: white;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1 {
+  font-size: 70px;
+}
+
+span {
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 10px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.dom { background:#ff4d4d; }
+.vdom { background:#00ff99; color:black; }
+
+button {
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.domBtn{background:red;color:white;}
+.vdomBtn{background:green;color:white;}
+
+#status{
+  margin-top:10px;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>⚡ DOM vs VDOM Counter</h2>
+
+<h1>
+<span id="hundreds">0</span>
+<span id="tens">0</span>
+<span id="ones">0</span>
+</h1>
+
+<button class="domBtn" onclick="useDOM()">DOM (Slow)</button>
+<button class="vdomBtn" onclick="useVDOM()">VDOM (Fast)</button>
+<br>
+<button onclick="togglePause()">Pause / Resume</button>
+<button onclick="resetCounter()">Reset</button>
+
+<p id="status">Click a mode</p>
+
+</div>
+
+<script>
+
+/* ---------- STATE ---------- */
+
+let state = 1;
+let oldState = 1;
+let interval;
+let running=false;
+let mode="";
+let updates=0;
+
+
+/* ---------- COMPONENTS ---------- */
+
+// digit component
+function Digit(id,value){
+  document.getElementById(id).innerText=value;
+}
+
+// counter render component
+function renderAll(num){
+  let d=getDigits(num);
+  Digit("hundreds",d.h);
+  Digit("tens",d.t);
+  Digit("ones",d.o);
+}
+
+
+/* ---------- HELPERS ---------- */
+
+function clearAll(){
+  clearInterval(interval);
+  running=false;
+}
+
+function getDigits(num){
+  return{
+    h:Math.floor(num/100),
+    t:Math.floor((num%100)/10),
+    o:num%10
+  };
+}
+
+function flash(id,cls){
+  let el=document.getElementById(id);
+  el.classList.add(cls);
+  setTimeout(()=>el.classList.remove(cls),200);
+}
+
+function checkLimit(){
+  if(state>999){
+    state=0;
+  }
+}
+
+
+/* ---------- DOM MODE ---------- */
+
+function useDOM(){
+
+  clearAll();
+
+  mode="DOM";
+  state=1;
+  updates=0;
+
+  renderAll(state);
+
+  interval=setInterval(()=>{
+
+    checkLimit();
+
+    renderAll(state);
+
+    ["hundreds","tens","ones"].forEach(id=>{
+      flash(id,"dom");
+      updates++;
+    });
+
+    document.getElementById("status").innerText=
+      "DOM Value: "+state+
+      " | Updates: "+updates;
+
+    state++;
+
+  },2000);
+
+  running=true;
+}
+
+
+/* ---------- VDOM MODE ---------- */
+
+function useVDOM(){
+
+  clearAll();
+
+  mode="VDOM";
+  state=1;
+  oldState=1;
+  updates=0;
+
+  renderAll(state);
+
+  interval=setInterval(()=>{
+
+    checkLimit();
+
+    let newD=getDigits(state);
+    let oldD=getDigits(oldState);
+
+    if(newD.h!==oldD.h){
+      Digit("hundreds",newD.h);
+      flash("hundreds","vdom");
+      updates++;
+    }
+
+    if(newD.t!==oldD.t){
+      Digit("tens",newD.t);
+      flash("tens","vdom");
+      updates++;
+    }
+
+    if(newD.o!==oldD.o){
+      Digit("ones",newD.o);
+      flash("ones","vdom");
+      updates++;
+    }
+
+    document.getElementById("status").innerText=
+      "VDOM Value: "+state+
+      " | Updates: "+updates;
+
+    oldState=state;
+    state++;
+
+  },500);
+
+  running=true;
+}
+
+
+/* ---------- PAUSE / RESUME ---------- */
+
+function togglePause(){
+
+  if(running){
+    clearAll();
+    document.getElementById("status").innerText+=" (Paused)";
+  }
+  else{
+    if(mode==="DOM") useDOM();
+    if(mode==="VDOM") useVDOM();
+  }
+}
+
+
+/* ---------- RESET ---------- */
+
+function resetCounter(){
+  clearAll();
+  state=0;
+  oldState=0;
+  updates=0;
+  renderAll(state);
+  document.getElementById("status").innerText="Reset Complete";
+}
+
+</script>
+
+</body>
+</html>

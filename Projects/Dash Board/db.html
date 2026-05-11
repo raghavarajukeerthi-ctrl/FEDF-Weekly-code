@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="users"></div>
+<div id="cooldrinks"></div>
+<div id="pizza"></div>
+<div id="burgers"></div>
+<div id="coffee"></div>
+<div id="tea"></div>
+<div id="icecream"></div>
+<div id="sandwich"></div>
+<div id="fries"></div>
+<div id="juice"></div>
+<div id="water"></div>
+<div id="cakes"></div>
+
+<script>
+
+let state = { 
+  users: 10,
+  cooldrinks: 0,
+  pizza: 0,
+  burgers: 0,
+  coffee: 0,
+  tea: 0,
+  icecream: 0,
+  sandwich: 0,
+  fries: 0,
+  juice: 0,
+  water: 0,
+  cakes: 0
+};
+
+function render1() {
+  document.getElementById("users").innerText =
+    "Users: " + state.users;
+}
+
+function render2() {
+  document.getElementById("cooldrinks").innerText =
+    "Cooldrinks: " + state.cooldrinks;
+}
+
+function renderPizza() {
+  document.getElementById("pizza").innerText =
+    "Pizza: " + state.pizza;
+}
+
+function renderBurgers() {
+  document.getElementById("burgers").innerText =
+    "Burgers: " + state.burgers;
+}
+
+function renderCoffee() {
+  document.getElementById("coffee").innerText =
+    "Coffee: " + state.coffee;
+}
+
+function renderTea() {
+  document.getElementById("tea").innerText =
+    "Tea: " + state.tea;
+}
+
+function renderIcecream() {
+  document.getElementById("icecream").innerText =
+    "Icecream: " + state.icecream;
+}
+
+function renderSandwich() {
+  document.getElementById("sandwich").innerText =
+    "Sandwich: " + state.sandwich;
+}
+
+function renderFries() {
+  document.getElementById("fries").innerText =
+    "Fries: " + state.fries;
+}
+
+function renderJuice() {
+  document.getElementById("juice").innerText =
+    "Juice: " + state.juice;
+}
+
+function renderWater() {
+  document.getElementById("water").innerText =
+    "Water: " + state.water;
+}
+
+function renderCakes() {
+  document.getElementById("cakes").innerText =
+    "Cakes: " + state.cakes;
+}
+
+/* intervals */
+
+setInterval(()=>{ state.users++; render1(); },2000);
+setInterval(()=>{ state.cooldrinks++; render2(); },1000);
+setInterval(()=>{ state.pizza++; renderPizza(); },1500);
+setInterval(()=>{ state.burgers++; renderBurgers(); },2500);
+setInterval(()=>{ state.coffee++; renderCoffee(); },3000);
+setInterval(()=>{ state.tea++; renderTea(); },3500);
+setInterval(()=>{ state.icecream++; renderIcecream(); },4000);
+setInterval(()=>{ state.sandwich++; renderSandwich(); },4500);
+setInterval(()=>{ state.fries++; renderFries(); },5000);
+setInterval(()=>{ state.juice++; renderJuice(); },5500);
+setInterval(()=>{ state.water++; renderWater(); },6000);
+setInterval(()=>{ state.cakes++; renderCakes(); },6500);
+
+/* initial render */
+
+render1();
+render2();
+renderPizza();
+renderBurgers();
+renderCoffee();
+renderTea();
+renderIcecream();
+renderSandwich();
+renderFries();
+renderJuice();
+renderWater();
+renderCakes();
+
+</script>
+
+</body>
+</html>
